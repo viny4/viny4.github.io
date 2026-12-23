@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinayagam · Backend engineer</title>
+<meta name="description" content="Vinayagam: backend engineer at Trames, building Orbica, an open encyclopedia of every rocket and satellite since 1957.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='5' fill='%230e7c46'/><ellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%230e7c46' stroke-width='2' transform='rotate(-20 16 16)'/></svg>">
+<style>
+  :root {
+    --bg: #fbfbf9; --ink: #111; --muted: #5f6770; --line: #e4e4de; --accent: #0e7c46;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b0f14; --ink: #e6edf3; --muted: #8b96a0; --line: #1d2731; --accent: #5adc8c; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 72px 24px 56px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 16px; letter-spacing: -.02em; }
+  h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em;
+       color: var(--muted); margin: 48px 0 12px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  a:hover { color: var(--accent); }
+  .muted { color: var(--muted); }
+  .mono { font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace; font-size: 14px; }
+
+  .launch {
+    margin: 28px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px;
+    display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: baseline;
+  }
+  .launch[hidden] { display: none; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); position: relative; top: -1px;
+         box-shadow: 0 0 0 0 var(--accent); animation: ping 2.4s ease-out infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+                    100% { box-shadow: 0 0 0 10px transparent; } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+  .launch .label { font-size: 13px; color: var(--muted); }
+  .launch .name { grid-column: 2; font-weight: 600; }
+  .launch .when { grid-column: 2; }
+  .launch .clock { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { padding: 12px 0; border-top: 1px solid var(--line); }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  li a { font-weight: 600; }
+  li .tech { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  footer { margin-top: 56px; display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hi, I'm Vinayagam</h1>
+  <p>Backend engineer at <a href="https://trames.io">Trames</a>, working mostly with TypeScript, Node.js, PostgreSQL and AWS.</p>
+  <p>Outside work I build <a href="https://orbica.space">Orbica</a>, an open encyclopedia of every rocket and satellite launched since 1957, with live 3D orbit tracking.</p>
+
+  <div class="launch" id="launch" hidden>
+    <span class="dot" aria-hidden="true"></span>
+    <span class="label">Next rocket launch</span>
+    <span class="name" id="launch-name"></span>
+    <span class="when"><span class="clock mono" id="launch-clock"></span> <span class="muted" id="launch-date"></span></span>
+  </div>
+
+  <h2>Building</h2>
+  <ul>
+    <li><a href="https://orbica.space">Orbica</a>: a space encyclopedia with real-time orbits.
+      <span class="tech">Next.js · Go · PostgreSQL</span></li>
+    <li><a href="https://github.com/viny4/skylens">SkyLens</a>: an AR sky instrument for Android, with stars, planets and ~16k satellites over the camera.
+      <span class="tech">Kotlin · C++</span></li>
+    <li><a href="https://github.com/viny4/strata">Strata</a>: a personal fitness app that reads the whole day: gym, rides, steps, food and sleep.
+      <span class="tech">Expo · Node.js</span></li>
+    <li><a href="https://github.com/viny4/backend-labs">Backend Labs</a>: rate limiting, idempotency, consistent hashing, circuit breaking and the transactional outbox, built from scratch and tested.
+      <span class="tech">Python</span></li>
+    <li><a href="https://velai-app.vercel.app">Velai</a>: a Tamil-first daily-wage job marketplace for Tamil Nadu villages.
+      <span class="tech">Bun · Express · PostgreSQL · React</span></li>
+  </ul>
+
+  <h2>Before</h2>
+  <p>Shipped backend systems serving <strong>~200K users</strong> at Thaagam Foundation, with Django, PostgreSQL, Redis and the WhatsApp Business API.</p>
+  <p class="muted">MCA, University of Madras.</p>
+
+  <h2>Stack</h2>
+  <p>TypeScript · Go · Python · Kotlin · PostgreSQL · Redis · AWS · Docker · Claude Code</p>
+
+  <footer>
+    <a href="https://github.com/viny4">GitHub</a>
+    <a href="https://linkedin.com/in/vinjr">LinkedIn</a>
+    <a href="https://orbica.space">Orbica</a>
+    <a href="https://engineering-shelf.pages.dev">Engineering Shelf</a>
+  </footer>
+</main>
+
+<script>
+// The next launch from Launch Library 2 (thespacedevs.com), with a live countdown.
+// If the API is unreachable the box simply stays hidden.
+(async () => {
+  const now = new Date();
+  const url = "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=5&mode=list&net__gte=" +
+              now.toISOString().slice(0, 19) + "Z";
+  let launch;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return;
+    const done = ["Success", "Failure", "Partial Failure"];
+    launch = (await res.json()).results.find(l => new Date(l.net) > now && !done.includes(l.status?.abbrev));
+  } catch { return; }
+  if (!launch) return;
+
+  const net = new Date(launch.net);
+  const exact = ["SEC", "MIN", "HR", undefined].includes(launch.net_precision?.abbrev);
+  document.getElementById("launch-name").textContent = launch.name.replace(" | ", " · ");
+  document.getElementById("launch-date").textContent = "· " + net.toLocaleString(undefined, exact
+    ? { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZoneName: "short" }
+    : { month: "short", day: "numeric" });
+  const clock = document.getElementById("launch-clock");
+  const pad = n => String(n).padStart(2, "0");
+  const tick = () => {
+    let s = Math.max(0, Math.floor((net - Date.now()) / 1000));
+    const d = Math.floor(s / 86400); s %= 86400;
+    clock.textContent = "T−" + (d ? d + "d " : "") + pad(Math.floor(s / 3600)) + ":" +
+                        pad(Math.floor(s % 3600 / 60)) + ":" + pad(s % 60);
+  };
+  tick();
+  if (exact) setInterval(tick, 1000); else clock.textContent = "NET";
+  document.getElementById("launch").hidden = false;
+})();
+</script>
+</body>
+</html>
